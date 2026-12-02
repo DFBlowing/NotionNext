@@ -109,23 +109,19 @@ const SSR_LAYOUT_NAMES = [
   'LayoutTagIndex'
 ]
 
-const loadActiveThemeLayout = (layoutName, emptyLayout) => () =>
-  import('@active-theme').then(mod => ({
-    default:
-      getThemeExport(mod, layoutName) ||
-      (layoutName === 'LayoutBase'
-        ? emptyLayout
-        : getThemeExport(mod, 'LayoutSlug') || emptyLayout)
-  }))
-
 const ACTIVE_THEME_NAME = normalizeThemeName(BLOG.THEME)
 const activeThemeLayouts = {}
 SSR_LAYOUT_NAMES.forEach(layoutName => {
+  const isBase = layoutName === 'LayoutBase'
   activeThemeLayouts[layoutName] = dynamic(
-    loadActiveThemeLayout(
-      layoutName,
-      layoutName === 'LayoutBase' ? EmptyBaseLayout : EmptyPageLayout
-    ),
+    () =>
+      import('@active-theme').then(mod => ({
+        default:
+          getThemeExport(mod, layoutName) ||
+          (isBase
+            ? EmptyBaseLayout
+            : getThemeExport(mod, 'LayoutSlug') || EmptyPageLayout)
+      })),
     { ssr: true, loading: getLayoutLoading(layoutName) }
   )
 })

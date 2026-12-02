@@ -2334,3 +2334,188 @@ html.dark .notion-tabs-panel {
   width: 100%;
   min-width: 100%;
 }
+
+/* Reading styles for the personal blog's Hexo article layout. */
+#theme-hexo :where(#notion-article) {
+  --reading-text: #273444;
+  --reading-heading: #152c40;
+  --reading-accent: #3b6b87;
+  --reading-rule: #dce6ed;
+  --reading-wash: #f1f6f9;
+  --reading-quote-edge: #78a0b7;
+  --reading-callout: #f5f7fa;
+  --notion-red: #b92f3d;
+}
+
+html.dark #theme-hexo :where(#notion-article) {
+  --reading-text: #d5e0e9;
+  --reading-heading: #eef5fb;
+  --reading-accent: #9dc5dc;
+  --reading-rule: #354b5a;
+  --reading-wash: #213443;
+  --reading-quote-edge: #6d9bb7;
+  --reading-callout: #25323e;
+  --notion-red: #ff9b9e;
+  --notion-pink: #f5a6d5;
+  --notion-blue: #92cef3;
+  --notion-purple: #ccb6f8;
+  --notion-teal: #8ed9bc;
+  --notion-yellow: #efd384;
+  --notion-orange: #f5ba86;
+  --notion-brown: #debba5;
+  --notion-gray: #b1bfca;
+}
+
+#theme-hexo :where(#notion-article) > .notion {
+  max-inline-size: 63rem;
+  margin-inline: auto;
+  color: var(--reading-text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+#theme-hexo :where(#notion-article) .notion-text {
+  line-height: inherit;
+}
+
+#theme-hexo :where(#notion-article) .notion-h {
+  color: var(--reading-heading);
+  line-height: 1.4;
+  margin-block: 1.5em 0.35em;
+}
+
+#theme-hexo :where(#notion-article) .notion-h1 {
+  font-size: clamp(1.36rem, 1.15rem + 0.55vw, 1.65rem);
+}
+
+#theme-hexo :where(#notion-article) .notion-h2 {
+  font-size: clamp(1.2rem, 1.07rem + 0.4vw, 1.42rem);
+}
+
+#theme-hexo :where(#notion-article) .notion-h3 {
+  font-size: 1.1rem;
+}
+
+#theme-hexo :where(#notion-article) .notion-h4 {
+  font-size: 1rem;
+}
+
+#theme-hexo :where(#notion-article) .notion-h-title {
+  line-height: inherit;
+}
+
+#theme-hexo :where(#notion-article) .notion-hr {
+  margin-block: 1.3rem;
+  border-top-color: var(--reading-rule) !important;
+}
+
+#theme-hexo :where(#notion-article) .notion-quote {
+  margin-block: 0.55em;
+  padding: 0.65em 1em;
+  border: 1px solid var(--reading-rule) !important;
+  border-inline-start: 3px solid var(--reading-quote-edge) !important;
+  border-radius: 0.45rem;
+  background: var(--reading-wash) !important;
+  color: var(--reading-text) !important;
+  line-height: 1.7;
+}
+
+#theme-hexo :where(#notion-article) .notion-callout {
+  align-items: flex-start;
+  padding: 0.9em 1em;
+  margin-block: 0.7em;
+  border: 1px solid var(--reading-rule) !important;
+  border-radius: 0.6rem;
+}
+
+#theme-hexo :where(#notion-article) .notion-callout:is(.notion-gray_background_co, .notion-default_background_co, :not([class*='_background_co'])) {
+  background: var(--reading-callout) !important;
+}
+
+#theme-hexo :where(#notion-article) .notion-callout-text {
+  min-inline-size: 0;
+  line-height: 1.7;
+}
+
+#theme-hexo :where(#notion-article) .notion-callout-text .notion-text {
+  line-height: inherit !important;
+}
+
+#theme-hexo :where(#notion-article) .notion-link {
+  opacity: 1;
+}
+
+#theme-hexo :where(#notion-article) :is(.notion-toggle > summary, .notion-link):focus-visible {
+  outline: 2px solid var(--reading-accent);
+  outline-offset: -2px;
+  border-radius: 0.25rem;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle {
+  padding: 0;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle:has(> summary > .notion-h) {
+  margin-block: 0.28rem;
+}
+
+#theme-hexo :where(#notion-article)
+  .notion-toggle:has(> summary > .notion-h) + .notion-toggle:has(> summary > .notion-h) {
+  border-block-start: 1px solid var(--reading-rule);
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle > summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 0.35em 0.5em 0.35em 1.6em;
+  border-radius: 0.35rem;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle > summary::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.95em;
+  inset-inline-start: 0.45em;
+  inline-size: 0.46em;
+  block-size: 0.46em;
+  border: solid var(--reading-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle[open] > summary::before {
+  transform: translateY(-0.1em) rotate(45deg);
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle > summary:has(> .notion-h) {
+  padding-block: 0.72em;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle > summary:has(> .notion-h)::before {
+  inset-block-start: 1.42em;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle > summary > .notion-h {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle[open] > summary,
+#theme-hexo :where(#notion-article) .notion-toggle > summary:hover {
+  background: var(--reading-wash);
+}
+
+#theme-hexo :where(#notion-article) .notion-toggle[open]:has(> summary > .notion-h) > div {
+  margin-block: 0.6rem 1rem;
+  margin-inline-start: 0.75rem;
+  padding-inline-start: clamp(0.55rem, 1.4vw, 1rem);
+  border-inline-start: 1px solid var(--reading-rule);
+  min-inline-size: 0;
+}
